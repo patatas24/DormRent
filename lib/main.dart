@@ -2500,7 +2500,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
     return FilledButton.icon(
       onPressed: () => setState(() => _isMapExpanded = !expanded),
       icon: Icon(expanded ? Icons.close_fullscreen : Icons.open_in_full),
-      label: Text(expanded ? 'Minimize Map' : 'Expand Map'),
+      label: Text(expanded ? 'Close Full Map' : 'Open Full Map'),
       style: FilledButton.styleFrom(
         elevation: 4,
         shape: const StadiumBorder(),
