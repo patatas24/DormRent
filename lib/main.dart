@@ -2324,6 +2324,12 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
           : AppBar(
               title: Text(titles[_selectedIndex]),
               actions: [
+                if (_selectedIndex == 0)
+                  TextButton.icon(
+                    onPressed: () => setState(() => _isMapExpanded = true),
+                    icon: const Icon(Icons.open_in_full),
+                    label: const Text('Full Map'),
+                  ),
                 IconButton(
                   tooltip: 'Refresh',
                   onPressed: _refreshSelectedTab,
@@ -2410,11 +2416,6 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
                           : const Icon(Icons.my_location),
                       label: const Text('My Location'),
                     ),
-                  ),
-                  Positioned(
-                    right: 10,
-                    top: 10,
-                    child: _buildMapExpansionToggle(),
                   ),
                 ],
               ),
