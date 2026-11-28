@@ -2319,24 +2319,27 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
   Widget build(BuildContext context) {
     const titles = ['Map Search', 'Saved', 'Inquiries', 'Profile'];
     return Scaffold(
-      appBar: _isMapExpanded && _selectedIndex == 0
-          ? null
-          : AppBar(
-              title: Text(titles[_selectedIndex]),
-              actions: [
-                if (_selectedIndex == 0)
-                  TextButton.icon(
-                    onPressed: () => setState(() => _isMapExpanded = true),
-                    icon: const Icon(Icons.open_in_full),
-                    label: const Text('Full Map'),
-                  ),
-                IconButton(
-                  tooltip: 'Refresh',
-                  onPressed: _refreshSelectedTab,
-                  icon: const Icon(Icons.refresh),
-                ),
-              ],
+      appBar: AppBar(
+        title: _isMapExpanded && _selectedIndex == 0
+            ? const SizedBox.shrink()
+            : Text(titles[_selectedIndex]),
+        actions: [
+          if (_selectedIndex == 0)
+            TextButton.icon(
+              onPressed: () => setState(() => _isMapExpanded = !_isMapExpanded),
+              icon: Icon(
+                _isMapExpanded ? Icons.close_fullscreen : Icons.open_in_full,
+              ),
+              label: Text(_isMapExpanded ? 'Minimize Map' : 'Full Map'),
             ),
+          if (!_isMapExpanded || _selectedIndex != 0)
+            IconButton(
+              tooltip: 'Refresh',
+              onPressed: _refreshSelectedTab,
+              icon: const Icon(Icons.refresh),
+            ),
+        ],
+      ),
       body: IndexedStack(
         index: _selectedIndex,
         children: [
@@ -2535,14 +2538,6 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
                         )
                       : const Icon(Icons.search),
                 ),
-                if (_isMapExpanded) ...[
-                  const SizedBox(width: 4),
-                  FilledButton.tonalIcon(
-                    onPressed: () => setState(() => _isMapExpanded = false),
-                    icon: const Icon(Icons.close_fullscreen),
-                    label: const Text('Minimize Map'),
-                  ),
-                ],
               ],
             ),
             const SizedBox(height: 6),
