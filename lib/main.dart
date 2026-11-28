@@ -2465,11 +2465,6 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
             label: const Text('My Location'),
           ),
         ),
-        Positioned(
-          left: 16,
-          bottom: safeArea.bottom + (_selectedMapProperty == null ? 76 : 296),
-          child: _buildMapExpansionToggle(),
-        ),
       ],
     );
   }
@@ -2493,20 +2488,6 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
           attributions: [TextSourceAttribution('© OpenStreetMap contributors')],
         ),
       ],
-    );
-  }
-
-  Widget _buildMapExpansionToggle() {
-    final expanded = _isMapExpanded;
-    return FilledButton.icon(
-      onPressed: () => setState(() => _isMapExpanded = !expanded),
-      icon: Icon(expanded ? Icons.close_fullscreen : Icons.open_in_full),
-      label: Text(expanded ? 'Close Full Map' : 'Open Full Map'),
-      style: FilledButton.styleFrom(
-        elevation: 4,
-        shape: const StadiumBorder(),
-        shadowColor: Colors.black38,
-      ),
     );
   }
 
@@ -2554,6 +2535,14 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
                         )
                       : const Icon(Icons.search),
                 ),
+                if (_isMapExpanded) ...[
+                  const SizedBox(width: 4),
+                  FilledButton.tonalIcon(
+                    onPressed: () => setState(() => _isMapExpanded = false),
+                    icon: const Icon(Icons.close_fullscreen),
+                    label: const Text('Minimize Map'),
+                  ),
+                ],
               ],
             ),
             const SizedBox(height: 6),
