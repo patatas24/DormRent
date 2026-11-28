@@ -2413,7 +2413,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
                   ),
                   Positioned(
                     right: 10,
-                    bottom: 10,
+                    top: 10,
                     child: _buildMapExpansionToggle(),
                   ),
                 ],
@@ -2465,8 +2465,8 @@ class _StudentHomeScreenState extends State<StudentHomeScreen>
           ),
         ),
         Positioned(
-          right: 16,
-          bottom: safeArea.bottom + (_selectedMapProperty == null ? 16 : 236),
+          left: 16,
+          bottom: safeArea.bottom + (_selectedMapProperty == null ? 76 : 296),
           child: _buildMapExpansionToggle(),
         ),
       ],
